@@ -1,0 +1,85 @@
+@import 'variables';
+
+.root {
+  .methods {
+    .method {
+      margin-bottom: 1rem;
+      width: 100%;
+      text-align: left;
+      font-size: 17px;
+      background-color: transparent;
+      padding: 20px 13px;
+      border: 1px solid;
+      border-color: #f3f3f3;
+      border-radius: 8px;
+
+      .date {
+        display: block;
+        font-size: 15px;
+        margin-top: 5px;
+      }
+
+      .price {
+        font-weight: 600;
+        color: $main-color;
+
+        .storage {
+          background: #00b67a;
+          padding: 5px;
+          border-radius: 5px;
+          width: fit-content;
+          color: #fff;
+          font-size: 15px;
+
+          @media (max-width: 508px) {
+            margin-top: 10px;
+            display: block;
+          }
+        }
+      }
+
+      &.active {
+        border-color: #00b67a5e;
+      }
+    }
+  }
+
+  .addAddress {
+    margin-top: 1rem;
+    border: 1px solid #e5e5e5;
+    background: none;
+    padding: 7px 15px;
+    border-radius: 8px;
+    color: #00b67a;
+    font-size: 16px;
+  }
+
+  .addressChange {
+    margin-top: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+
+    button {
+      margin: 5px 10px 10px 0px;
+      text-align: left;
+      background-color: transparent;
+      padding: 6px 13px;
+      border: 1px solid;
+      border-color: #f3f3f3;
+      border-radius: 8px;
+      font-size: 16px;
+
+      .info {
+        display: block;
+        font-size: 15px;
+        color: #313131;
+        margin-top: 6px;
+      }
+
+      &.active {
+        background-color: #f3f3f3;
+      }
+    }
+  }
+}

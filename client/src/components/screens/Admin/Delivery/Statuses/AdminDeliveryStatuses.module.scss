@@ -1,0 +1,34 @@
+.root {
+  .warn {
+    color: #ff7e7e;
+    text-align: center;
+    font-size: 14px;
+    margin-bottom: 1rem;
+  }
+
+  .statuses {
+    .status {
+      border: 1px solid #e5e3e3;
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      .controls {
+        button {
+          background: transparent;
+          border: none;
+        }
+      }
+    }
+  }
+
+  .addForm {
+    display: grid;
+    grid-template-columns: 1fr 0.2fr;
+    grid-gap: 13px;
+    margin-bottom: 2rem;
+  }
+}

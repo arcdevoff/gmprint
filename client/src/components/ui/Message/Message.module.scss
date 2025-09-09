@@ -1,0 +1,44 @@
+.root {
+  cursor: pointer;
+  position: fixed;
+  bottom: 25px;
+  right: 20px;
+  text-align: center;
+  z-index: 10000000000;
+
+  .success,
+  .error {
+    padding: 15px;
+    border-radius: 13px;
+    font-weight: 400;
+  }
+
+  .success {
+    background-color: #4ddf85;
+
+    .text {
+      color: #000000 !important;
+    }
+  }
+
+  .error {
+    background-color: #df4d4d;
+
+    .text {
+      color: #ffffff !important;
+    }
+  }
+
+  @media (max-width: 991px) {
+    top: auto;
+    bottom: 20px;
+    left: 0;
+    right: 0;
+    width: 60%;
+    margin: 0 auto;
+  }
+
+  @media (max-width: 569px) {
+    width: 88%;
+  }
+}

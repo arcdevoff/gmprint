@@ -1,0 +1,284 @@
+@import 'variables';
+
+.root {
+  padding: 25px 30px;
+  border: 1px solid;
+  border-color: #e7e7e7;
+  border-radius: 8px;
+  margin-bottom: 2rem;
+  word-break: break-all;
+
+  .calcTitle {
+    margin: 0 0 1rem 0;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 0.4fr 1fr 1fr;
+    gap: 35px;
+    width: 100%;
+
+    @media (max-width: 991px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .adminGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    width: 100%;
+
+    @media (max-width: 991px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .adminActions {
+    margin-top: 1.3rem;
+    text-align: center;
+
+    .delete {
+      border: none;
+      color: rgb(255 255 255);
+      background: rgb(255, 83, 83);
+      padding: 5px 9px;
+    }
+
+    .edit {
+      border: 1px solid #e5e3e3;
+      padding: 4px 9px;
+    }
+
+    .delete,
+    .edit {
+      margin: 3px;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+  }
+
+  .flex {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+
+    .designs {
+      margin-top: 1rem;
+    }
+  }
+
+  .design {
+    .uploadDesign {
+      width: 100%;
+      border: none;
+      display: block;
+      background: #efefef;
+      padding: 50px 19px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 17px;
+      border-radius: 8px;
+      position: relative;
+
+      svg {
+        margin-bottom: 8px;
+        width: 26px;
+        height: 26px;
+      }
+
+      input {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        opacity: 0;
+      }
+
+      @media (max-width: 991px) {
+        padding: 30px 19px;
+      }
+
+      @media (max-width: 767px) {
+        padding: 20px 19px;
+      }
+    }
+
+    .designLink {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1rem;
+
+      svg {
+        margin-right: 5px;
+      }
+    }
+  }
+
+  .designs {
+    margin-top: 3rem;
+
+    .design {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      border: 1px solid rgb(243, 243, 243);
+      border-radius: 8px;
+      padding: 9px;
+
+      a {
+        display: block;
+      }
+
+      button {
+        padding: 0;
+        margin-left: 10px;
+        background: transparent;
+        border: none;
+      }
+
+      svg {
+        width: 21px;
+        height: 21px;
+      }
+    }
+
+    .changeDesignCommentButton {
+      width: 100%;
+      background-color: transparent;
+      padding: 10px 8px;
+      border: 1px solid;
+      border-color: #f3f3f3;
+      border-radius: 8px;
+      font-size: 15px;
+
+      &.active {
+        border-color: #676767;
+      }
+    }
+
+    @media (max-width: 767px) {
+      margin-top: 2rem;
+    }
+  }
+
+  .price {
+    font-size: 22px;
+    display: block;
+    margin: 0 auto;
+    font-weight: 600;
+    text-align: end;
+    margin-bottom: 0.6rem;
+
+    @media (max-width: 767px) {
+      text-align: left;
+      margin-left: 5px;
+    }
+  }
+
+  .controls {
+    display: flex;
+    justify-content: flex-end;
+
+    button {
+      border: none;
+      background: transparent;
+      padding: 0;
+    }
+
+    a {
+      margin-right: 15px;
+      display: flex;
+      align-items: center;
+
+      svg {
+        margin-right: 5px;
+      }
+    }
+  }
+
+  .changeOrderCommentButton {
+    width: 100%;
+    margin-top: 1rem;
+    background-color: transparent;
+    padding: 10px 8px;
+    border: 1px solid;
+    border-color: #f3f3f3;
+    border-radius: 8px;
+    font-size: 15px;
+
+    &.active {
+      border-color: #676767;
+    }
+  }
+
+  @media (max-width: 510px) {
+    padding: 25px 20px;
+  }
+}
+
+.header {
+  margin-bottom: 1.7rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  h2 {
+    display: inline-block;
+    margin: 0 13.5px 0 0;
+    font-size: 1.6em;
+  }
+
+  .info {
+    text-align: right;
+
+    span {
+      display: block;
+    }
+
+    .deliveryTime {
+      margin-top: 5px;
+      font-size: 15px;
+      text-decoration: underline;
+    }
+
+    @media (max-width: 767px) {
+      margin-top: 1rem;
+    }
+  }
+
+  .status {
+    display: inline-block;
+    padding: 8px 10px;
+    border: 1px solid;
+    border-color: #e7e7e7;
+    border-radius: 8px;
+
+    .message {
+      display: block;
+      margin-top: 5px;
+    }
+
+    .error {
+      color: rgb(255, 83, 83);
+    }
+
+    .success {
+      color: $main-color;
+    }
+
+    @media (max-width: 425px) {
+      display: block;
+      margin-top: 10px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

@@ -1,0 +1,31 @@
+.root {
+  margin: 4rem auto;
+  text-align: center;
+
+  .flex {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4.7rem;
+
+    h1 {
+      margin: 0;
+    }
+
+    @media (max-width: 380px) {
+      font-size: 3.5rem;
+    }
+  }
+
+  .homeButton {
+    padding: 10px 20px;
+    background: #00b67a;
+    color: #ffffff;
+    font-size: 18px;
+    border-radius: 8px;
+    margin-top: 4rem;
+    display: block;
+    width: fit-content;
+    margin: 3rem auto auto auto;
+  }
+}

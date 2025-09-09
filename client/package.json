@@ -1,0 +1,35 @@
+{
+  "name": "gmprint",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@pbe/react-yandex-maps": "^1.2.5",
+    "@reduxjs/toolkit": "^2.0.1",
+    "@tabler/icons-react": "^2.44.0",
+    "axios": "^1.6.2",
+    "formik": "^2.4.5",
+    "next": "14.0.4",
+    "next-nprogress-bar": "^2.1.2",
+    "react": "^18",
+    "react-content-loader": "^6.2.1",
+    "react-dadata": "^2.23.1",
+    "react-dom": "^18",
+    "react-input-mask": "^2.0.4",
+    "react-modal": "^3.16.1",
+    "react-query": "^3.39.3",
+    "react-redux": "^9.0.4",
+    "react-select": "^5.8.0",
+    "sass": "^1.69.5",
+    "sharp": "^0.33.1"
+  },
+  "devDependencies": {
+    "eslint": "^8",
+    "eslint-config-next": "14.0.4"
+  }
+}

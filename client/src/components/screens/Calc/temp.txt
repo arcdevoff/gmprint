@@ -1,0 +1,15 @@
+    <div className={styles.root}>
+      <Message message={messageData} onClose={handleMessageClose} />
+
+      <h1 className="title">Постеры</h1>
+
+      <div className={styles.grid}>
+        <div>
+          <div className={styles.inputs}></div>
+
+          <div className={styles.additionalOptions}></div>
+        </div>
+
+        <Image src={'/images/calc/poster.jpg'} width={300} height={300} alt="calc image" />
+      </div>
+    </div>

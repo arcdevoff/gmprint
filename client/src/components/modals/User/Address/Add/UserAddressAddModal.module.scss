@@ -1,0 +1,38 @@
+.content {
+  margin-top: 5rem !important;
+}
+
+.root {
+  form {
+    input {
+      margin-bottom: 1rem;
+      width: 100%;
+    }
+
+    button[type='submit'] {
+      width: 100%;
+      margin-top: 2rem;
+    }
+  }
+
+  .addressSuggestions {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: center;
+    border: 1px solid #f4f4f4;
+    padding: 15px 10px;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+  }
+
+  .addressSuggestion {
+    background-color: transparent;
+    text-decoration: none;
+    padding: 6px 13px;
+    border: 1px solid;
+    border-color: #f3f3f3;
+    border-radius: 8px;
+    margin-bottom: 5px;
+  }
+}

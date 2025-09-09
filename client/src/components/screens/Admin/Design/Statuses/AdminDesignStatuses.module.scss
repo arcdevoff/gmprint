@@ -1,0 +1,57 @@
+.root {
+  .warn {
+    color: #ff7e7e;
+    text-align: center;
+    font-size: 14px;
+    margin-bottom: 1rem;
+  }
+
+  .statuses {
+    .status {
+      border: 1px solid #e5e3e3;
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      .controls {
+        button {
+          background: transparent;
+          border: none;
+        }
+      }
+    }
+  }
+
+  .addForm {
+    .flex {
+      display: flex;
+      flex-direction: row;
+    }
+
+    input {
+      width: 98%;
+    }
+
+    button[type='button'] {
+      background: transparent;
+      padding: 10px;
+      border: 1px solid;
+      border-color: #f3f3f3;
+      border-radius: 8px;
+      margin-left: 5px;
+      font-size: 15px;
+
+      &.active {
+        border-color: #00b67a;
+      }
+    }
+
+    button[type='submit'] {
+      width: 100%;
+      margin: 1rem 0 3rem 0;
+    }
+  }
+}

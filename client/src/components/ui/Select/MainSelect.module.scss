@@ -1,0 +1,12 @@
+.root {
+  position: relative;
+
+  label {
+    position: absolute;
+    top: 6px;
+    left: 15.5px;
+    font-size: 14px;
+    color: #434f61;
+    z-index: 10000;
+  }
+}

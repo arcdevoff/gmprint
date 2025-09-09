@@ -1,0 +1,64 @@
+@import 'variables';
+
+.root {
+  width: inherit;
+  background-color: $main-dark-color;
+  color: #dee7eb;
+  text-align: center;
+  padding: 23px;
+  margin-top: 5rem;
+
+  a {
+    margin: 0 10px;
+    color: #dee7eb;
+
+    &:hover {
+      color: #ffffff !important;
+      text-decoration: underline;
+    }
+  }
+
+  .info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    .whatsapp {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 13px;
+      border: 1px solid;
+      border-color: #f3f3f32e;
+      margin-top: 1rem;
+      border-radius: 8px;
+
+      img {
+        margin-right: 6px;
+      }
+
+      &:hover {
+        text-decoration: none;
+        border-color: $main-color;
+      }
+    }
+
+    .phone_number {
+      margin-bottom: 8px;
+      font-size: 17px;
+    }
+  }
+
+  .menu {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    flex-direction: row;
+    justify-content: center;
+    margin: 2.5rem 0 1.2rem 0;
+
+    a {
+      margin: 5px;
+    }
+  }
+}

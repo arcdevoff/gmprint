@@ -1,0 +1,565 @@
+'use client';
+import React, { useState } from 'react';
+import MainSelect from '@/components/ui/Select';
+import styles from '../Calc.module.scss';
+import Image from 'next/image';
+import useMessage from '@/hooks/useMessage';
+import Message from '@/components/ui/Message';
+import AddCart from '@/components/ui/Calc/AddCart';
+import { useSearchParams } from 'next/navigation';
+import { OrderService } from '@/services/order.service';
+
+const materialTypes = [
+  { value: '440', label: '440 гр' },
+  { value: '460', label: '460 гр' },
+  { value: '460_bw', label: '460 гр ч/б' },
+  { value: 'steka', label: 'Стека' },
+];
+
+const printResolutions = [
+  { value: '360', label: '360 dpi' },
+  { value: '720', label: '720 dpi' },
+  { value: '1440', label: '1440 dpi' },
+];
+
+const directions = ['left', 'right', 'top', 'bottom'];
+
+const mainTempBorder = {
+  show: false,
+  params: { left: false, top: false, right: false, bottom: false },
+};
+
+const borderError = {
+  text: 'Нельзя использовать вместе данные обработки края на одной стороне',
+  status: false,
+};
+
+const lyuversiTemp = {
+  show: false,
+  params: {
+    left: { selected: false, value: 10 },
+    top: { selected: false, value: 10 },
+    right: { selected: false, value: 10 },
+    bottom: { selected: false, value: 10 },
+  },
+};
+
+const BannerCalc = () => {
+  const { setMessageData, handleMessageClose, messageData } = useMessage();
+  const [bannerWidth, setBannerWidth] = useState();
+  const [bannerHeight, setBannerHeight] = useState();
+  const [materialType, setMaterialType] = useState(materialTypes[0]);
+  const [printResolution, setPrintResolution] = useState(printResolutions[0]);
+  const [price, setPrice] = useState({ value: 0, symbol: '₽' });
+  const [reska, setReska] = useState(mainTempBorder);
+  const [lyuversi, setLyuversi] = useState(lyuversiTemp);
+  const [provarkaKraya, setProvarkaKraya] = useState(mainTempBorder);
+  const [provarkaKarmana, setProvarkaKarmana] = useState(mainTempBorder);
+  const [params, setParams] = useState();
+  const [addToCart, setAddToCart] = useState(true);
+  const searchParams = useSearchParams();
+  const edit = searchParams.get('edit');
+
+  // edit
+  React.useState(() => {
+    if (edit) {
+      OrderService.getOrder(edit).then(({ data }) => {
+        const {
+          bannerWidth,
+          bannerHeight,
+          materialType,
+          printResolution,
+          reska,
+          lyuversi,
+          provarkaKraya,
+          provarkaKarmana,
+          price,
+        } = data.params;
+
+        setBannerWidth(bannerWidth);
+        setBannerHeight(bannerHeight);
+        setMaterialType(materialType);
+        setPrintResolution(printResolution);
+        setReska(reska);
+        setLyuversi(lyuversi);
+        setProvarkaKraya(provarkaKraya);
+        setProvarkaKarmana(provarkaKarmana);
+        setPrice(price);
+      });
+    }
+  }, [edit]);
+
+  // Calc
+  React.useEffect(() => {
+    if (!addToCart) {
+      setAddToCart(true);
+    }
+
+    if (bannerWidth > 99) {
+      setAddToCart(false);
+      return setMessageData({ text: 'Максимальная ширина: 99м.', status: false });
+    }
+
+    if (bannerHeight > 99) {
+      setAddToCart(false);
+      return setMessageData({ text: 'Максимальная высота: 99м.', status: false });
+    }
+
+    let materialCost,
+      printCost,
+      totalCost,
+      rollerHeight,
+      remainderPrint = 0;
+
+    let lyuversiPrice = 0;
+    let provarkaKrayaPrice = 0;
+    let provarkaKarmanaPrice = 0;
+    let reskaPrice = 0;
+
+    const getLyuversiWidth = (width) => {
+      let lyuversiWidth;
+      let w = Number(width);
+
+      switch (w) {
+        case 10:
+          lyuversiWidth = 200;
+          break;
+        case 20:
+          lyuversiWidth = 100;
+          break;
+        case 30:
+          lyuversiWidth = 70;
+          break;
+        case 40:
+          lyuversiWidth = 50;
+          break;
+        case 50:
+          lyuversiWidth = 40;
+          break;
+      }
+
+      return lyuversiWidth;
+    };
+
+    switch (materialType.value) {
+      case '440':
+        materialCost = 100;
+        break;
+      case '460':
+        materialCost = 140;
+        break;
+      case '460_bw':
+        materialCost = 150;
+        break;
+      case 'steka':
+        materialCost = 120;
+        break;
+    }
+
+    if (materialType.value === '440') {
+      switch (printResolution.value) {
+        case '360':
+          printCost = 300;
+          break;
+        case '720':
+          printCost = 350;
+          break;
+        case '1440':
+          printCost = 450;
+          break;
+      }
+    } else if (materialType.value === '460') {
+      switch (printResolution.value) {
+        case '360':
+          printCost = 400;
+          break;
+        case '720':
+          printCost = 450;
+          break;
+        case '1440':
+          printCost = 550;
+          break;
+      }
+    } else if (materialType.value === '460_bw') {
+      switch (printResolution.value) {
+        case '360':
+          printCost = 450;
+          break;
+        case '720':
+          printCost = 500;
+          break;
+        case '1440':
+          printCost = 600;
+          break;
+      }
+    } else if (materialType.value === 'steka') {
+      switch (printResolution.value) {
+        case '360':
+          printCost = 300;
+          break;
+        case '720':
+          printCost = 350;
+          break;
+        case '1440':
+          printCost = 450;
+          break;
+      }
+    }
+
+    if (1.27 >= bannerHeight) {
+      rollerHeight = 1.27;
+    } else if (1.6 >= bannerHeight) {
+      rollerHeight = 1.6;
+    } else if (2.2 >= bannerHeight) {
+      rollerHeight = 2.2;
+    } else {
+      rollerHeight = 3.2;
+    }
+
+    totalCost = bannerWidth * bannerHeight * printCost;
+    remainderPrint = rollerHeight - bannerWidth;
+
+    if (remainderPrint > 10 * (1 / 100) * rollerHeight) {
+      totalCost += remainderPrint * bannerHeight * materialCost;
+    }
+
+    directions.forEach((direction) => {
+      if (reska.params[direction]) {
+        reskaPrice +=
+          10 * (direction === 'top' || direction === 'bottom' ? bannerWidth : bannerHeight);
+      }
+    });
+
+    directions.forEach((direction) => {
+      if (provarkaKraya.params[direction]) {
+        provarkaKrayaPrice +=
+          50 * (direction === 'top' || direction === 'bottom' ? bannerWidth : bannerHeight);
+      }
+    });
+
+    directions.forEach((direction) => {
+      if (provarkaKarmana.params[direction]) {
+        provarkaKarmanaPrice +=
+          50 * (direction === 'top' || direction === 'bottom' ? bannerWidth : bannerHeight);
+      }
+    });
+
+    directions.forEach((direction) => {
+      if (lyuversi.params[direction].selected) {
+        let lyuversiWidth = getLyuversiWidth(lyuversi.params[direction].value);
+        lyuversiPrice +=
+          lyuversiWidth *
+          (direction === 'top' || direction === 'bottom' ? bannerWidth : bannerHeight);
+      }
+    });
+
+    totalCost += lyuversiPrice + reskaPrice + provarkaKrayaPrice + provarkaKarmanaPrice;
+
+    setPrice(totalCost ? { value: totalCost.toFixed(0), symbol: '₽' } : { value: 0, symbol: '₽' });
+  }, [
+    bannerWidth,
+    bannerHeight,
+    materialType,
+    printResolution,
+    reska,
+    lyuversi,
+    provarkaKraya,
+    provarkaKarmana,
+  ]);
+
+  React.useEffect(() => {
+    setParams({
+      bannerWidth,
+      bannerHeight,
+      materialType,
+      printResolution,
+      reska,
+      lyuversi,
+      provarkaKraya,
+      provarkaKarmana,
+      price,
+    });
+  }, [
+    bannerWidth,
+    bannerHeight,
+    materialType,
+    printResolution,
+    reska,
+    lyuversi,
+    provarkaKraya,
+    provarkaKarmana,
+    price,
+  ]);
+
+  const reskaBorderClick = (border) => {
+    const index = Object.keys(border)[0];
+
+    if (border[index]) {
+      if (provarkaKraya.params[index] || provarkaKarmana.params[index]) {
+        setMessageData(borderError);
+        return;
+      }
+    }
+
+    setReska({ show: true, params: { ...reska.params, ...border } });
+  };
+
+  const provarkaKrayaBorderClick = (border) => {
+    const index = Object.keys(border)[0];
+
+    if (border[index]) {
+      if (reska.params[index] || provarkaKarmana.params[index]) {
+        setMessageData(borderError);
+        return;
+      }
+    }
+
+    setProvarkaKraya({ show: true, params: { ...provarkaKraya.params, ...border } });
+  };
+
+  const provarkaKarmanaBorderClick = (border) => {
+    const index = Object.keys(border)[0];
+
+    if (border[index]) {
+      if (reska.params[index] || lyuversi.params[index].selected || provarkaKraya.params[index]) {
+        setMessageData(borderError);
+        return;
+      }
+    }
+
+    setProvarkaKarmana({ show: true, params: { ...provarkaKarmana.params, ...border } });
+  };
+
+  const lyuversiBorderClick = (border) => {
+    const index = Object.keys(border)[0];
+
+    if (border[index]) {
+      if (provarkaKarmana.params[index]) {
+        setMessageData(borderError);
+        return;
+      }
+    }
+
+    setLyuversi({ show: true, params: { ...lyuversi.params, ...border } });
+  };
+
+  const lyuversiBorderValueChange = (value) => {
+    Object.keys(lyuversi.params).forEach(function (key) {
+      lyuversi.params[key].value = value;
+    });
+
+    setLyuversi(lyuversi);
+  };
+
+  return (
+    <div className={styles.root}>
+      <Message message={messageData} onClose={handleMessageClose} />
+
+      <h1 className="title">Баннеры</h1>
+
+      <div className={styles.grid}>
+        <div>
+          <div className={styles.inputs}>
+            <div className="floatingInput">
+              <label>Ширина баннера (см):</label>
+              <input
+                max={99}
+                value={bannerWidth}
+                type="number"
+                step="0.01"
+                onChange={(e) => setBannerWidth(e.target.value)}
+              />
+            </div>
+
+            <div className="floatingInput">
+              <label>Высота баннера (см):</label>
+              <input
+                max={99}
+                value={bannerHeight}
+                type="number"
+                step="0.01"
+                onChange={(e) => setBannerHeight(e.target.value)}
+              />
+            </div>
+
+            <MainSelect
+              options={materialTypes}
+              value={materialType}
+              onChange={(value) => setMaterialType(value)}
+              floating={true}
+              label="Материал:"
+            />
+
+            <MainSelect
+              options={printResolutions}
+              value={printResolution}
+              onChange={(value) => setPrintResolution(value)}
+              floating={true}
+              label="Разрешение печати:"
+            />
+          </div>
+
+          <div className={styles.additionalOptions}>
+            <div className={`inputCheckbox ${styles.inputCheckbox}`}>
+              <input
+                id="reska"
+                type="checkbox"
+                checked={reska.show}
+                onChange={(e) =>
+                  e.target.checked
+                    ? setReska({ show: e.target.checked, params: reska.params })
+                    : setReska(mainTempBorder)
+                }
+              />
+              <label htmlFor="reska">Резка</label>
+
+              {reska.show && (
+                <div className={styles.selectBorder}>
+                  <span className={styles.text}>
+                    Укажите стороны, которые <br /> необходимо обработать
+                  </span>
+                  {directions.map((border, index) => (
+                    <span
+                      key={index}
+                      onClick={() =>
+                        reskaBorderClick({
+                          [border]: !reska.params[border],
+                        })
+                      }
+                      className={`${styles.border} ${styles[border]} ${
+                        reska.params[border] && styles.active
+                      }`}></span>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div className={`inputCheckbox ${styles.inputCheckbox}`}>
+              <input
+                id="lyuversi"
+                checked={lyuversi.show}
+                type="checkbox"
+                onChange={(e) =>
+                  e.target.checked
+                    ? setLyuversi({ show: e.target.checked, params: lyuversi.params })
+                    : setLyuversi(lyuversiTemp)
+                }
+              />
+              <label htmlFor="lyuversi">Люверсы</label>
+
+              {lyuversi.show && (
+                <div className={styles.selectBorder}>
+                  <span className={styles.text}>
+                    Укажите стороны, которые <br /> необходимо обработать
+                  </span>
+                  {directions.map((border, index) => (
+                    <span
+                      key={index}
+                      onClick={() =>
+                        lyuversiBorderClick({
+                          [border]: {
+                            selected: !lyuversi.params[border].selected,
+                            value: lyuversi.params[border].value,
+                          },
+                        })
+                      }
+                      className={`${styles.border} ${styles[border]} ${
+                        lyuversi.params[border].selected && styles.active
+                      }`}>
+                      <div className={styles.select}>
+                        <span className={styles.text}>Через</span>
+                        <select
+                          value={lyuversi.params[border].value}
+                          onChange={(e) => lyuversiBorderValueChange(e.target.value)}>
+                          <option selected>10</option>
+                          <option>20</option>
+                          <option>30</option>
+                          <option>40</option>
+                          <option>50</option>
+                        </select>
+                      </div>
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div className={`inputCheckbox ${styles.inputCheckbox}`}>
+              <input
+                id="provarkaKraya"
+                type="checkbox"
+                checked={provarkaKraya.show}
+                onChange={(e) =>
+                  e.target.checked
+                    ? setProvarkaKraya({ show: e.target.checked, params: provarkaKraya.params })
+                    : setProvarkaKraya(mainTempBorder)
+                }
+              />
+              <label htmlFor="provarkaKraya">Проварка края</label>
+
+              {provarkaKraya.show && (
+                <div className={styles.selectBorder}>
+                  <span className={styles.text}>
+                    Укажите стороны, которые <br /> необходимо обработать
+                  </span>
+                  {directions.map((border, index) => (
+                    <span
+                      key={index}
+                      onClick={() =>
+                        provarkaKrayaBorderClick({
+                          [border]: !provarkaKraya.params[border],
+                        })
+                      }
+                      className={`${styles.border} ${styles[border]} ${
+                        provarkaKraya.params[border] && styles.active
+                      }`}></span>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div className={`inputCheckbox ${styles.inputCheckbox}`}>
+              <input
+                id="provarkaKarmana"
+                type="checkbox"
+                checked={provarkaKarmana.show}
+                onChange={(e) =>
+                  e.target.checked
+                    ? setProvarkaKarmana({ show: e.target.checked, params: provarkaKarmana.params })
+                    : setProvarkaKarmana(mainTempBorder)
+                }
+              />
+              <label htmlFor="provarkaKarmana">Проварка кармана</label>
+
+              {provarkaKarmana.show && (
+                <div className={styles.selectBorder}>
+                  <span className={styles.text}>
+                    Укажите стороны, которые <br /> необходимо обработать
+                  </span>
+                  {directions.map((border, index) => (
+                    <span
+                      key={index}
+                      onClick={() =>
+                        provarkaKarmanaBorderClick({
+                          [border]: !provarkaKarmana.params[border],
+                        })
+                      }
+                      className={`${styles.border} ${styles[border]} ${
+                        provarkaKarmana.params[border] && styles.active
+                      }`}></span>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+
+          {addToCart && <AddCart calc="banner" params={params} calcPrice={price} />}
+        </div>
+
+        <Image src={'/images/calc/banner.jpg'} width={300} height={300} alt="calc image" />
+      </div>
+    </div>
+  );
+};
+
+export default BannerCalc;

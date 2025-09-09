@@ -1,0 +1,97 @@
+@import 'variables';
+
+.root {
+  margin-top: 3rem;
+  background-color: #f3f3f3;
+  color: #434f61;
+  text-decoration: none;
+  padding: 15px;
+  border-radius: 8px;
+
+  .flex {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .readiness {
+    font-weight: 600;
+    margin-left: 3px;
+  }
+
+  .countInput {
+    display: flex;
+    .count {
+      margin-top: 7px;
+    }
+
+    .handle {
+      display: flex;
+      justify-content: center;
+      flex-direction: column;
+      position: relative;
+      right: 30px;
+      top: 4px;
+
+      button {
+        background-color: #e1e1e1;
+        border: 1px solid #f3f3f3 !important;
+        border-radius: 5px;
+        font-size: 16px;
+        font-weight: 500;
+      }
+    }
+  }
+
+  .price {
+    font-size: 27px;
+    font-weight: 600;
+    float: inline-end;
+    margin-bottom: 5px;
+  }
+
+  .addToCart {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  @media (max-width: 510px) {
+    .flex {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+
+      .price {
+        margin-top: 1rem;
+      }
+
+      .countInput {
+        position: relative;
+      }
+
+      .count {
+        width: 100%;
+      }
+
+      .handle {
+        position: absolute;
+        right: 5px;
+        top: 13px;
+      }
+    }
+  }
+}
+
+.message {
+  text-align: center;
+  margin-top: 1rem;
+  color: #737373;
+  font-size: 14px;
+
+  a {
+    color: $main-color;
+  }
+}

@@ -1,0 +1,24 @@
+.root {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+
+  button {
+    cursor: pointer;
+    background-color: transparent;
+    color: rgb(67, 79, 97);
+    padding: 6px 13px;
+    border: 1px solid rgb(243, 243, 243);
+    border-radius: 8px;
+    width: 15%;
+    height: 42px;
+    font-size: 18px;
+  }
+
+  .pages {
+    font-weight: 600;
+    padding: 15px;
+  }
+}

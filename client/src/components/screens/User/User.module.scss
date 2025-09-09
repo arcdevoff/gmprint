@@ -1,0 +1,36 @@
+.root {
+  form {
+    width: 55%;
+    margin: 0 auto;
+    text-align: center;
+
+    button[type='submit'] {
+      margin-top: 2rem;
+      width: 25%;
+    }
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  @media (max-width: 991px) {
+    form {
+      button[type='submit'] {
+        width: 100%;
+      }
+    }
+
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 767px) {
+    form {
+      width: 100%;
+    }
+  }
+}

@@ -1,0 +1,18 @@
+.main-form {
+  form {
+    input {
+      margin-bottom: 1rem;
+    }
+
+    button[type='submit'] {
+      margin-top: 2rem;
+      width: 100%;
+    }
+  }
+}
+
+.admin-title {
+  font-size: 20px !important;
+  margin: 0 0 2rem 0 !important;
+  text-align: center !important;
+}

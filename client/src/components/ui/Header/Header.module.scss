@@ -1,0 +1,96 @@
+@import 'variables';
+
+.root {
+  padding: 17px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  .callback {
+    text-align: left;
+
+    .schedule {
+      font-size: 14px;
+      color: #636363;
+      display: block;
+      padding-left: 3px;
+    }
+  }
+
+  .menu {
+    display: flex;
+    flex-direction: row;
+
+    svg,
+    img {
+      margin-right: 5px;
+    }
+
+    a,
+    button {
+      background-color: transparent;
+      display: flex;
+      align-items: center;
+      color: #434f61;
+      text-decoration: none;
+      padding: 6px 13px;
+      border: 1px solid;
+      border-color: #f3f3f3;
+      margin-left: 9px;
+      border-radius: 8px;
+
+      &:hover {
+        border-color: $main-color;
+      }
+    }
+
+    .cart {
+      position: relative;
+
+      .text {
+        margin-left: 6px;
+      }
+
+      .count {
+        position: absolute;
+        left: 28px;
+        color: #ffffff;
+        font-size: 12px;
+        padding: 5px;
+        background: $main-color;
+        height: 17px;
+        padding: 0 6px;
+        top: 5px;
+        -moz-border-radius: 12px;
+        border-radius: 12px;
+        width: 5px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+    }
+  }
+
+  @media (max-width: 767px) {
+    .callback {
+      display: none;
+    }
+
+    .menu {
+      a,
+      button {
+        padding: 9px 13px;
+      }
+
+      .whatsapp {
+        display: none;
+      }
+
+      .cart {
+        .text {
+          display: none;
+        }
+      }
+    }
+  }
+}

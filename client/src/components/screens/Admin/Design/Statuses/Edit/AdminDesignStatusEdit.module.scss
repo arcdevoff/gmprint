@@ -1,0 +1,25 @@
+.editForm {
+  .flex {
+    display: flex;
+    flex-direction: row;
+  }
+
+  input {
+    width: 100%;
+  }
+
+  button[type='button'] {
+    background: transparent;
+    padding: 10px;
+    border: 1px solid;
+    border-color: #f3f3f3;
+    border-radius: 8px;
+    margin-left: 5px;
+    width: 49.4%;
+    font-size: 17px;
+
+    &.active {
+      border-color: #00b67a;
+    }
+  }
+}

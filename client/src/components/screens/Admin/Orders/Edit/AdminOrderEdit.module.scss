@@ -1,0 +1,21 @@
+.root {
+  .mb1 {
+    margin-bottom: 1rem;
+  }
+
+  button[type='submit'] {
+    width: 100%;
+    margin-top: 1.5rem;
+  }
+
+  .clearSelect {
+    display: grid;
+    grid-template-columns: 1fr 0.01fr;
+    gap: 15px;
+
+    button {
+      background-color: transparent;
+      border: none;
+    }
+  }
+}

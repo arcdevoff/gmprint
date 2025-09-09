@@ -1,0 +1,9 @@
+@import 'variables';
+
+.root {
+  text-align: center;
+
+  .email {
+    color: $main-color;
+  }
+}

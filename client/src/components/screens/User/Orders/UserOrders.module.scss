@@ -1,0 +1,38 @@
+@import 'variables';
+
+.root {
+  .search {
+    display: block;
+    margin: 0 auto;
+    width: 30%;
+
+    @media (max-width: 767px) {
+      width: 100%;
+    }
+  }
+
+  .filter {
+    text-align: center;
+    margin: 1rem 0 2rem 0;
+
+    button {
+      background-color: transparent;
+      margin: 5px;
+      border: 1px solid;
+      border-color: #e5e3e3;
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 17px;
+      font-weight: 500;
+    }
+
+    .active {
+      border-color: $main-color;
+    }
+  }
+
+  .noResult {
+    margin-top: 4rem;
+    text-align: center;
+  }
+}

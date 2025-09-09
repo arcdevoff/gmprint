@@ -1,0 +1,197 @@
+@import 'variables';
+
+.root {
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 0.4fr;
+    gap: 20px;
+    align-items: center;
+
+    .inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-gap: 13px;
+    }
+
+    .deliveryOptions {
+      margin-top: 2rem;
+
+      .additionalOptions {
+        margin-top: 1rem;
+      }
+
+      .title {
+        margin: 0;
+        display: flex;
+        align-items: center;
+
+        svg {
+          margin-right: 7px;
+          width: 27px;
+          height: 27px;
+        }
+      }
+    }
+
+    .info {
+      padding: 14px 20px;
+      border-radius: 10px;
+      margin-top: 1.5rem;
+      background: #fff1e3;
+
+      .text {
+        font-size: 15px;
+      }
+    }
+
+    .selectBorder {
+      position: relative;
+      top: 0.5rem;
+      width: 100%;
+      height: 12rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      .selectAll {
+        margin: 7px auto auto auto;
+        display: block;
+        border: none;
+        background: transparent;
+        color: $main-color;
+      }
+
+      .text {
+        display: block;
+        color: #636363;
+        font-size: 15px;
+        text-align: center;
+      }
+
+      .border {
+        color: $main-text-color;
+        position: absolute;
+        background-color: #f0f0f0;
+        border: 1px solid rgba(183, 183, 183, 0.4117647059);
+
+        &:hover {
+          opacity: 0.5;
+        }
+      }
+
+      .left {
+        left: 0px;
+        top: 1px;
+        height: 98%;
+        width: 40px;
+      }
+
+      .right {
+        right: -1px;
+        top: 0px;
+        height: 98.5%;
+        width: 40px;
+      }
+
+      .bottom {
+        left: 0px;
+        bottom: 0px;
+        width: 100%;
+        height: 40px;
+      }
+
+      .top {
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 40px;
+      }
+
+      .active {
+        color: #fff;
+        background-color: $main-color;
+
+        .select {
+          .text {
+            color: #ffffff;
+          }
+        }
+      }
+
+      .select {
+        text-align: center;
+
+        .text {
+          font-size: 11px;
+        }
+      }
+
+      .left,
+      .right {
+        .select {
+          position: absolute;
+          top: 40%;
+          left: 1.5px;
+        }
+      }
+
+      .top,
+      .bottom {
+        .select {
+          display: block;
+          margin: 2px auto auto auto;
+        }
+      }
+    }
+
+    .additionalOptions {
+      margin-top: 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-gap: 20px;
+    }
+  }
+
+  @media (max-width: 991px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+
+    .calcImage {
+      display: none;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .grid {
+      .selectBorder {
+        .text {
+          font-size: 11px;
+        }
+      }
+    }
+  }
+
+  @media (max-width: 510px) {
+    .grid {
+      .selectBorder {
+        .right {
+          right: -2px;
+        }
+
+        .text {
+          font-size: 14px;
+        }
+      }
+
+      .additionalOptions {
+        margin-left: 5px;
+        grid-template-columns: 1fr;
+      }
+
+      .inputs {
+        grid-template-columns: 1fr;
+      }
+    }
+  }
+}
